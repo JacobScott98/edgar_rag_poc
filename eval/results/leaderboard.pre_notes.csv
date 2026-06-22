@@ -1,0 +1,2 @@
+run_id,created_at,mock,n_questions,k,recall@10,ndcg@10,mrr,recall_expanded,ret_enabled,prefetch,fusion,top_k,rerank_enabled,rerank_model,rerank_top_n_in,expansion_mode,expansion_neighbors,metadata_prefilter,embedding_model,embedding_dim,chunk_config,collection
+baseline_v2,2026-06-18T17:34:28.382195+00:00,False,194,10,0.6899,0.5725,0.6514,0.744,True,100,rrf,10,True,rerank-2.5,50,neighbors,1,True,voyage-3-large,1024,aba012ed,edgar_filings__aba012ed

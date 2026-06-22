@@ -1,0 +1,1 @@
+/home/jacob/Code/eliza_demo/indexing/edgar_corpus/AAPL_10K_2022Q3_2022-10-28_full.txt

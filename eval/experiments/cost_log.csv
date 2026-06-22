@@ -1,0 +1,21 @@
+run_id,created_at,n_chunks,chunk_tokens,est_ctx_usd,est_embed_usd,est_total_usd,collection,notes
+p1_chunk256,2026-06-18T20:02:01.657874+00:00,15084,3976572,1.212,0.253,1.465,edgar_sub__810c5a93__voyage-3-large-1024,"P1 chunk-size sweep: 256 tok, default ctx(gemini-2.5-flash-lite)+prompt"
+p1_chunk384,2026-06-18T20:15:08.723093+00:00,10884,3964335,0.984,0.248,1.232,edgar_sub__500b7729__voyage-3-large-1024,"P1 chunk-size sweep: 384 tok, default ctx(gemini-2.5-flash-lite)+prompt"
+p1_chunk512,2026-06-18T20:16:45.549331+00:00,8580,3943262,0.858,0.245,1.102,edgar_sub__aba012ed__voyage-3-large-1024,"P1 chunk-size sweep: 512 tok, default ctx(gemini-2.5-flash-lite)+prompt"
+p1_chunk768,2026-06-18T20:25:44.842689+00:00,6086,3911496,0.720,0.241,0.960,edgar_sub__6fb1ed05__voyage-3-large-1024,"P1 chunk-size sweep: 768 tok, default ctx(gemini-2.5-flash-lite)+prompt"
+p1_ctx_gptnano,2026-06-18T21:01:21.086784+00:00,6086,3911496,0.720,0.241,0.960,edgar_sub_gptnano__6fb1ed05__voyage-3-large-1024,"P1b ctx-model sweep: 768 tok, ctx=openai/gpt-4.1-nano, prompt A (default)"
+p1_ctx_llama70b,2026-06-18T21:31:41.541476+00:00,6086,3911496,0.720,0.241,0.960,edgar_sub_llama70b__6fb1ed05__voyage-3-large-1024,"P1b ctx-model sweep: 768 tok, ctx=meta-llama/llama-3.3-70b-instruct, prompt A (default)"
+p1_promptB,2026-06-18T21:45:11.772780+00:00,6086,3911496,0.720,0.241,0.960,edgar_sub_pB__6fb1ed05__voyage-3-large-1024,"P1b prompt sweep: 768 tok, gemini-flash-lite, prompt B (entity-dense / question-oriented)"
+p1_promptC,2026-06-18T21:58:25.283102+00:00,6086,3911496,0.720,0.241,0.960,edgar_sub_pC__6fb1ed05__voyage-3-large-1024,"P1b prompt sweep: 768 tok, gemini-flash-lite, prompt C (entity-dense / question-oriented)"
+p2_finance2_rerank25,2026-06-18T22:22:04.698523+00:00,6086,3911496,0.720,0.241,0.960,edgar_sub__6fb1ed05__voyage-finance-2-1024,"P2 embedding: voyage-finance-2 @768, rerank-2.5"
+p2_v3large_reranklite,2026-06-18T22:23:16.164100+00:00,0,0,0.000,0.000,0.000,edgar_sub__6fb1ed05__voyage-3-large-1024,"P2 reranker: voyage-3-large @768, rerank-2.5-lite (eval-only)"
+p2_finance2_reranklite,2026-06-18T22:24:19.718356+00:00,0,0,0.000,0.000,0.000,edgar_sub__6fb1ed05__voyage-finance-2-1024,"P2 reranker: voyage-finance-2 @768, rerank-2.5-lite (eval-only)"
+p3_fusion_dbsf,2026-06-18T22:27:06.365571+00:00,0,0,0.000,0.000,0.000,edgar_sub__6fb1ed05__voyage-finance-2-1024,P3 retrieval-param: fusion=dbsf (vs rrf)
+p3_prefetch200,2026-06-18T22:29:43.112892+00:00,0,0,0.000,0.000,0.000,edgar_sub__6fb1ed05__voyage-finance-2-1024,P3 retrieval-param: prefetch=200 (vs 100)
+p3_prefetch50,2026-06-18T22:32:17.528534+00:00,0,0,0.000,0.000,0.000,edgar_sub__6fb1ed05__voyage-finance-2-1024,P3 retrieval-param: prefetch=50 (vs 100)
+p3_topn30,2026-06-18T22:33:49.065290+00:00,0,0,0.000,0.000,0.000,edgar_sub__6fb1ed05__voyage-finance-2-1024,P3 retrieval-param: rerank.top_n_in=30 (vs 50)
+p3_topn80,2026-06-18T22:38:09.115491+00:00,0,0,0.000,0.000,0.000,edgar_sub__6fb1ed05__voyage-finance-2-1024,P3 retrieval-param: rerank.top_n_in=80 (vs 50)
+p3_topn100,2026-06-18T22:44:02.729413+00:00,0,0,0.000,0.000,0.000,edgar_sub__6fb1ed05__voyage-finance-2-1024,P3 retrieval-param: rerank.top_n_in=100 (vs 50)
+p3_neigh0,2026-06-18T22:46:51.094919+00:00,0,0,0.000,0.000,0.000,edgar_sub__6fb1ed05__voyage-finance-2-1024,P3 retrieval-param: expansion.neighbors=0 (vs 1)
+p3_neigh2,2026-06-18T22:49:37.285402+00:00,0,0,0.000,0.000,0.000,edgar_sub__6fb1ed05__voyage-finance-2-1024,P3 retrieval-param: expansion.neighbors=2 (vs 1)
+p3_noprefilter,2026-06-18T22:51:06.907720+00:00,0,0,0.000,0.000,0.000,edgar_sub__6fb1ed05__voyage-finance-2-1024,P3 retrieval-param: metadata_prefilter=false (vs true)

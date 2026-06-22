@@ -1,0 +1,34 @@
+[project]
+name = "eliza-edgar-rag"
+version = "0.1.0"
+description = "RAG indexing pipeline over the SEC EDGAR 10-K/10-Q corpus"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "typer>=0.12",
+    "tiktoken>=0.7",
+    "regex>=2024.5.15",
+    "qdrant-client>=1.12,<1.13",
+    "fastembed>=0.4",
+    "voyageai>=0.3",
+    "openai>=1.40",
+    "httpx>=0.27",
+    "tenacity>=8.4",
+    "rich>=13.7",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["indexing", "app"]

@@ -1,0 +1,1 @@
+/home/jacob/Code/eliza_demo/indexing/edgar_corpus/PG_10K_2025-08-04_full.txt

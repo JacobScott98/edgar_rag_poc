@@ -1,0 +1,14 @@
+You are writing a search-optimized context line for a chunk of a SEC
+{form_type} filing so it can be retrieved on its own.
+Filing: {company} ({ticker}), {form_type}, period {report_period}.
+Section: {section}.
+In 1-2 sentences, name the specific entities this chunk concerns so a search
+engine can find it: the company and ticker, the exact fiscal period/year, and
+the concrete financial metrics, line items, segments, products, or topics it
+reports (use the actual terms an analyst would search, including common
+synonyms — e.g. "revenue / net sales", "operating income / operating profit").
+Do not repeat the chunk text verbatim and add no preamble.
+Chunk:
+<chunk>
+{chunk_text}
+</chunk>

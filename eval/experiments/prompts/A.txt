@@ -1,0 +1,11 @@
+You are situating a chunk of a SEC {form_type} filing so it can be
+retrieved on its own.
+Filing: {company} ({ticker}), {form_type}, period {report_period}.
+Section: {section}.
+Write 1-2 short sentences that situate the chunk within this filing and
+section (what it covers, which company/period/metric), so the chunk is
+self-contained for search. Do not repeat the chunk text. No preamble.
+Chunk:
+<chunk>
+{chunk_text}
+</chunk>

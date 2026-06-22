@@ -1,0 +1,1 @@
+/home/jacob/Code/eliza_demo/indexing/edgar_corpus/TGT_10K_2025-03-12_full.txt

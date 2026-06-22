@@ -1,0 +1,3 @@
+group,n,n_judged,correctness,groundedness,completeness,pass_rate,cite_precision,cite_recall,cite_f1,cite_support_rate,dangling
+overall,2,2,5.0000,5.0000,5.0000,1.0000,1.0000,1.0000,1.0000,1.0000,0.0000
+single-fact,2,2,5.0000,5.0000,5.0000,1.0000,1.0000,1.0000,1.0000,1.0000,0.0000

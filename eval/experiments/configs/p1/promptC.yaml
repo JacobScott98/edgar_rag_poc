@@ -1,0 +1,117 @@
+version: 1
+corpus:
+  dir: ./indexing/edgar_corpus
+  manifest: ./indexing/edgar_corpus/manifest.json
+  glob: '*.txt'
+chunking:
+  chunk_tokens: 768
+  overlap: 0.15
+  min_chunk_tokens: 64
+  segmentation:
+    by_section: true
+    by_page: true
+  tables:
+    keep_intact: true
+    oversize_policy: own_chunk
+    min_rows: 2
+  tokenizer:
+    provider: tiktoken
+    encoding: cl100k_base
+models:
+  contextualizer:
+    provider: openrouter
+    model: google/gemini-2.5-flash-lite
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    max_concurrency: 16
+    max_tokens: 160
+    temperature: 0.0
+  embedding:
+    provider: voyage
+    model: voyage-3-large
+    dim: 1024
+    input_type: document
+    api_key_env: VOYAGE_API_KEY
+    batch_size: 128
+    max_batch_tokens: 120000
+  answer:
+    provider: openrouter
+    model: deepseek/deepseek-v4-pro
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    max_tokens: 1500
+    temperature: 0.1
+  judge:
+    provider: openrouter
+    model: deepseek/deepseek-v4-pro
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    max_tokens: 1200
+    temperature: 0.0
+contextualization:
+  enabled: true
+  scope: section
+  cache: true
+  prompt: 'You are situating a chunk of a SEC {form_type} filing so it can be
+
+    retrieved on its own.
+
+    Filing: {company} ({ticker}), {form_type}, period {report_period}.
+
+    Section: {section}.
+
+    Write 1-2 short sentences describing the specific questions this chunk can
+
+    answer about {company} for {report_period} (what facts, figures, or
+
+    disclosures a reader could look up here), so the chunk is self-contained for
+
+    search. Lead with the company, ticker, and period. Do not repeat the chunk
+
+    text and give no preamble.
+
+    Chunk:
+
+    <chunk>
+
+    {chunk_text}
+
+    </chunk>
+
+    '
+  prepend_template: '{blurb}
+
+
+    {chunk_text}'
+storage:
+  sqlite:
+    path: ./pipeline_data/edgar.sqlite
+  chat_db: ./pipeline_data/chat.sqlite
+  qdrant:
+    url: http://localhost:6333
+    collection_base: edgar_sub_pC
+    distance: Cosine
+    sparse_bm25: true
+    payload_indexes:
+    - ticker
+    - form_type
+    - quarter
+    - report_period
+    - filing_date
+retrieval:
+  enabled: true
+  prefetch: 100
+  fusion: rrf
+  top_k: 10
+  rerank:
+    enabled: true
+    provider: voyage
+    model: rerank-2.5
+    top_n_in: 50
+  expansion:
+    mode: neighbors
+    neighbors: 1
+  metadata_prefilter: true
+run:
+  limit: null
+  log_dir: ./pipeline_data/logs

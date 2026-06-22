@@ -1,0 +1,12 @@
+{
+  "phase": "a1",
+  "judge_model": "deepseek/deepseek-v4-pro",
+  "sample": "eval/experiments/answer_sample_50.txt",
+  "specs": [
+    {"variant": "v1", "notes": "control (byte-copy of live prompt)"},
+    {"variant": "v2", "notes": "xml-structured rules"},
+    {"variant": "v3", "notes": "few-shot (cited answer + refusal)"},
+    {"variant": "v4", "notes": "strict citation + table discipline"},
+    {"variant": "v5", "notes": "partial-coverage / grounding discipline"}
+  ]
+}

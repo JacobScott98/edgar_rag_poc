@@ -1,0 +1,111 @@
+# ============================================================================
+# Single source of truth for the EDGAR RAG pipeline.
+# All chunking / model / embedding / storage parameters live here.
+# The `retrieval` section is forward-looking (consumed in a later phase) and
+# kept here now so the schema stays stable.
+#
+# Secrets are NEVER stored here — only the NAME of the env var that holds them.
+# ============================================================================
+version: 1
+
+corpus:
+  dir: ./indexing/edgar_corpus
+  manifest: ./indexing/edgar_corpus/manifest.json
+  glob: "*.txt"
+
+chunking:
+  chunk_tokens: 768             # autoresearch winner (was 512): +4.5pp recall@10 on subset
+  overlap: 0.15                 # fraction of chunk_tokens, [0, 0.5)
+  min_chunk_tokens: 64          # tail chunks smaller than this are merged back
+  segmentation:
+    by_section: true            # SEC Item headers — the primary structural unit
+    by_page: true               # best-effort page tagging (often null)
+  tables:
+    keep_intact: true           # never split a contiguous pipe-table block
+    oversize_policy: own_chunk  # own_chunk | hard_split (table larger than chunk_tokens)
+    min_rows: 2                 # >= this many '|' lines counts as a table block
+  tokenizer:
+    provider: tiktoken          # tiktoken (fast, offline proxy) | voyage
+    encoding: cl100k_base
+
+models:
+  contextualizer:
+    provider: openrouter
+    model: google/gemini-2.5-flash-lite
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    max_concurrency: 16
+    max_tokens: 160             # blurb is 1-2 sentences
+    temperature: 0.0
+  embedding:
+    provider: voyage
+    model: voyage-finance-2     # autoresearch winner (was voyage-3-large): +1.4pp recall@10, domain-tuned
+    dim: 1024
+    input_type: document        # 'document' at index time, 'query' at retrieval
+    api_key_env: VOYAGE_API_KEY
+    batch_size: 128             # also capped by max_batch_tokens below
+    max_batch_tokens: 120000    # Voyage per-request token ceiling guard
+  answer:                       # the single user-facing generation call (app layer)
+    provider: openrouter
+    model: deepseek/deepseek-v4-pro   # was anthropic/claude-sonnet-4.6 (Opus 4.8: anthropic/claude-opus-4.8)
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    max_tokens: 1500
+    temperature: 0.1
+  judge:                        # app-level eval LLM-as-judge (eval/answer_eval.py)
+    provider: openrouter
+    model: deepseek/deepseek-v4-pro   # different family from answer -> no self-bias; ~$1/run
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    max_tokens: 1200
+    temperature: 0.0
+
+contextualization:
+  enabled: true
+  scope: section                # section | document | none
+  cache: true
+  prompt: |
+    You are situating a chunk of a SEC {form_type} filing so it can be
+    retrieved on its own.
+    Filing: {company} ({ticker}), {form_type}, period {report_period}.
+    Section: {section}.
+    Write 1-2 short sentences that situate the chunk within this filing and
+    section (what it covers, which company/period/metric), so the chunk is
+    self-contained for search. Do not repeat the chunk text. No preamble.
+    Chunk:
+    <chunk>
+    {chunk_text}
+    </chunk>
+  prepend_template: "{blurb}\n\n{chunk_text}"   # used for DENSE embedding only
+
+storage:
+  sqlite:
+    path: ./pipeline_data/edgar.sqlite
+  chat_db: ./pipeline_data/chat.sqlite   # app conversations/messages (separate DB)
+  qdrant:
+    url: http://localhost:6333
+    collection_base: edgar_filings   # actual name = {base}__{chunk_config_hash}
+    distance: Cosine
+    sparse_bm25: true
+    payload_indexes: [ticker, form_type, quarter, report_period, filing_date]
+
+# Retrieval pipeline (app layer): metadata pre-filter → hybrid dense+sparse →
+# RRF fusion → Voyage rerank → context expansion → assembled cited context.
+retrieval:
+  enabled: true
+  prefetch: 100
+  fusion: rrf                   # rrf | dbsf
+  top_k: 10
+  rerank:
+    enabled: true
+    provider: voyage
+    model: rerank-2.5           # Voyage rerank model id
+    top_n_in: 50
+  expansion:
+    mode: neighbors            # none | neighbors | page | document
+    neighbors: 1
+  metadata_prefilter: true
+
+run:
+  limit: null                  # int -> only first N filings (sample runs)
+  log_dir: ./pipeline_data/logs

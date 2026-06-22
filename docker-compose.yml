@@ -1,0 +1,16 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    container_name: edgar-qdrant
+    ports:
+      - "6333:6333"   # REST + dashboard (http://localhost:6333/dashboard)
+      - "6334:6334"   # gRPC
+    volumes:
+      - ./pipeline_data/qdrant:/qdrant/storage
+    # RocksDB opens many files per segment; the Docker default (~1024) is far too
+    # low and causes "Too many open files" hangs during bulk indexing.
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    restart: unless-stopped

@@ -1,0 +1,1 @@
+/home/jacob/Code/eliza_demo/indexing/edgar_corpus/GOOG_10K_2022Q4_2023-02-03_full.txt

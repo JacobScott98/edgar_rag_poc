@@ -1,0 +1,98 @@
+version: 1
+corpus:
+  dir: eval/experiments/_subset_corpus/p1_promptB
+  manifest: eval/experiments/_subset_corpus/p1_promptB/manifest.json
+  glob: '*.txt'
+chunking:
+  chunk_tokens: 768
+  overlap: 0.15
+  min_chunk_tokens: 64
+  segmentation:
+    by_section: true
+    by_page: true
+  tables:
+    keep_intact: true
+    oversize_policy: own_chunk
+    min_rows: 2
+  tokenizer:
+    provider: tiktoken
+    encoding: cl100k_base
+models:
+  contextualizer:
+    provider: openrouter
+    model: google/gemini-2.5-flash-lite
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    max_concurrency: 16
+    max_tokens: 160
+    temperature: 0.0
+  embedding:
+    provider: voyage
+    model: voyage-3-large
+    dim: 1024
+    input_type: document
+    api_key_env: VOYAGE_API_KEY
+    batch_size: 128
+    max_batch_tokens: 120000
+  answer:
+    provider: openrouter
+    model: deepseek/deepseek-v4-pro
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    max_tokens: 1500
+    temperature: 0.1
+  judge:
+    provider: openrouter
+    model: deepseek/deepseek-v4-pro
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    max_tokens: 1200
+    temperature: 0.0
+contextualization:
+  enabled: true
+  scope: section
+  cache: true
+  prompt: "You are writing a search-optimized context line for a chunk of a SEC\n{form_type} filing so\
+    \ it can be retrieved on its own.\nFiling: {company} ({ticker}), {form_type}, period {report_period}.\n\
+    Section: {section}.\nIn 1-2 sentences, name the specific entities this chunk concerns so a search\n\
+    engine can find it: the company and ticker, the exact fiscal period/year, and\nthe concrete financial\
+    \ metrics, line items, segments, products, or topics it\nreports (use the actual terms an analyst\
+    \ would search, including common\nsynonyms \u2014 e.g. \"revenue / net sales\", \"operating income\
+    \ / operating profit\").\nDo not repeat the chunk text verbatim and add no preamble.\nChunk:\n<chunk>\n\
+    {chunk_text}\n</chunk>\n"
+  prepend_template: '{blurb}
+
+
+    {chunk_text}'
+storage:
+  sqlite:
+    path: ./pipeline_data/edgar.sqlite
+  chat_db: ./pipeline_data/chat.sqlite
+  qdrant:
+    url: http://localhost:6333
+    collection_base: edgar_sub_pB
+    distance: Cosine
+    sparse_bm25: true
+    payload_indexes:
+    - ticker
+    - form_type
+    - quarter
+    - report_period
+    - filing_date
+retrieval:
+  enabled: true
+  prefetch: 100
+  fusion: rrf
+  top_k: 10
+  rerank:
+    enabled: true
+    provider: voyage
+    model: rerank-2.5
+    top_n_in: 50
+  expansion:
+    mode: neighbors
+    neighbors: 1
+  metadata_prefilter: true
+run:
+  limit: null
+  log_dir: ./pipeline_data/logs

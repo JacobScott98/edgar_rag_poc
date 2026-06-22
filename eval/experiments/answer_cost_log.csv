@@ -1,0 +1,3 @@
+run_id,created_at,phase,variant,model,temp,notes
+a1_v1_deepseekv4pro_t01,2026-06-19T02:19:28.150246+00:00,a1,v1,deepseek/deepseek-v4-pro,0.1,control (byte-copy of live prompt)
+a1_v2_deepseekv4pro_t01,2026-06-19T02:28:52.990675+00:00,a1,v2,deepseek/deepseek-v4-pro,0.1,xml-structured rules

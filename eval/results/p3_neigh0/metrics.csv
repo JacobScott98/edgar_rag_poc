@@ -1,0 +1,8 @@
+group,n,recall@10,ndcg@10,mrr,recall_expanded
+overall,71,0.8451,0.7097,0.7706,0.8451
+cross-company,9,0.8333,0.6243,0.7011,0.8333
+cross-period,9,0.7778,0.6387,0.7196,0.7778
+multi-company,18,0.7963,0.6277,0.7626,0.7963
+multi-year-trend,13,0.7051,0.6547,0.7654,0.7051
+single-fact,15,1.0000,0.8524,0.8000,1.0000
+table-lookup,7,1.0000,0.9187,0.8929,1.0000

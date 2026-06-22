@@ -1,0 +1,6 @@
+id,type,reference_used,correctness,groundedness,completeness,pass_rate,cite_precision,cite_recall,cite_f1,cite_support_rate,dangling,rationale,error
+single-fact-0000,single-fact,golden,5.0,5.0,5.0,1.0,1.0,1.0,1.0,1.0,0.0,mock verdict,
+single-fact-0001,single-fact,golden,5.0,5.0,5.0,1.0,1.0,1.0,1.0,1.0,0.0,mock verdict,
+single-fact-0002,single-fact,golden,5.0,5.0,5.0,1.0,1.0,1.0,1.0,1.0,0.0,mock verdict,
+single-fact-0003,single-fact,golden,5.0,5.0,5.0,1.0,1.0,1.0,1.0,1.0,0.0,mock verdict,
+single-fact-0004,single-fact,golden,5.0,5.0,5.0,1.0,1.0,1.0,1.0,1.0,0.0,mock verdict,

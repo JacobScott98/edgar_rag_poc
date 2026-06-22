@@ -1,0 +1,21 @@
+# pipeline artifacts
+pipeline_data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# secrets
+indexing/.env
+.env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# uv
+.uv/
+
+# agents
+.claude/
