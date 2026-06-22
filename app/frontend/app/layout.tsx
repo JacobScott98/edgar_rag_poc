@@ -3,7 +3,7 @@ import "./tokens.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "eliza · EDGAR Research Assistant",
+  title: "EDGAR Research Assistant",
   description: "Grounded answers over SEC 10-K / 10-Q filings, with citations.",
 };
 

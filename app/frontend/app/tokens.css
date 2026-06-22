@@ -1,7 +1,7 @@
 /* ============================================================================
-   Eliza × EDGAR RAG — Design Tokens (source of truth)
+   EDGAR RAG — Design Tokens (source of truth)
    ----------------------------------------------------------------------------
-   Borrowed faithfully from eliza.com (computed-style audit, 2026-06-17):
+   Design language:
      • Off-white canvas, white cards, soft shadows, ~16px card radius
      • Libre Baskerville serif headlines + Inter for all body/UI
      • Raspberry #B1134C primary accent w/ warm peach/amber/pink secondaries
@@ -10,10 +10,10 @@
    ========================================================================== */
 
 :root {
-  /* ---- Brand: raspberry (the signature Eliza accent) -------------------- */
+  /* ---- Brand: raspberry (the signature accent) -------------------------- */
   --rasp-900: #6E0B30;   /* pressed / deep */
   --rasp-700: #8E0F3D;   /* hover */
-  --rasp-600: #B1134C;   /* PRIMARY brand accent (eliza CTA) */
+  --rasp-600: #B1134C;   /* PRIMARY brand accent (CTA) */
   --rasp-500: #C8285F;   /* hover-light / progress fill */
   --rasp-200: #F6C9D8;   /* chip border */
   --rasp-100: #FCE3EC;   /* chip / tag background ("In Progress") */
@@ -27,13 +27,13 @@
   /* ---- Ink / neutrals --------------------------------------------------- */
   --ink-900: #0C0A0C;    /* headlines, near-black */
   --ink-800: #11100F;    /* footer surface */
-  --ink-700: #444444;    /* body text (eliza body color) */
+  --ink-700: #444444;    /* body text */
   --ink-500: #6B6B6B;    /* secondary text */
   --ink-400: #999999;    /* muted / captions */
   --ink-300: #C4C4C4;    /* disabled */
 
   /* ---- Surfaces & lines ------------------------------------------------- */
-  --bg:        #F9F9F9;  /* page canvas (eliza body bg) */
+  --bg:        #F9F9F9;  /* page canvas */
   --surface:   #FFFFFF;  /* cards, message bubbles */
   --surface-2: #F4F4F4;  /* recessed wells, secondary buttons */
   --line:      #E0E0E0;  /* borders */
@@ -74,7 +74,7 @@
   --r-md:   10px;    /* inputs, citation cards, outline buttons */
   --r-sm:   6px;     /* tags, small controls */
 
-  /* ---- Elevation (soft, low-contrast — eliza house style) --------------- */
+  /* ---- Elevation (soft, low-contrast) --------------- */
   --shadow-sm:  0 1px 2px rgba(12,10,12,0.04);
   --shadow-card: 0 1px 2px rgba(12,10,12,0.03), 0 14px 34px rgba(12,10,12,0.07);
   --shadow-pop:  0 8px 20px rgba(12,10,12,0.10), 0 24px 60px rgba(12,10,12,0.12);

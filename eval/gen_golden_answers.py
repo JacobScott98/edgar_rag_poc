@@ -86,8 +86,8 @@ class Judge:
         self.client = AsyncOpenAI(
             base_url=ctx.base_url,
             api_key=os.environ[ctx.api_key_env],
-            default_headers={"HTTP-Referer": "https://eliza-edgar-rag.local",
-                             "X-Title": "Eliza EDGAR RAG (golden answers)"},
+            default_headers={"HTTP-Referer": "https://edgar-rag.local",
+                             "X-Title": "EDGAR RAG (golden answers)"},
         )
         self.model = model
         self.sem = asyncio.Semaphore(concurrency)

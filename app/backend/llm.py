@@ -27,8 +27,8 @@ class AnswerLLM:
             base_url=acfg.base_url,
             api_key=acfg.api_key,
             default_headers={
-                "HTTP-Referer": "https://eliza-edgar-rag.local",
-                "X-Title": "Eliza EDGAR RAG",
+                "HTTP-Referer": "https://edgar-rag.local",
+                "X-Title": "EDGAR RAG",
             },
         )
 

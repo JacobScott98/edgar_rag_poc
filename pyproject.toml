@@ -1,5 +1,5 @@
 [project]
-name = "eliza-edgar-rag"
+name = "edgar-rag"
 version = "0.1.0"
 description = "RAG indexing pipeline over the SEC EDGAR 10-K/10-Q corpus"
 requires-python = ">=3.12"

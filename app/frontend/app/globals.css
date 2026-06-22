@@ -1,5 +1,5 @@
 /* EDGAR Assistant — app styles.
-   Built on the design tokens in tokens.css (eliza.com language). The conversation
+   Built on the design tokens in tokens.css. The conversation
    thread, composer and source cards are ported from frontend/_design/mockup-1. */
 
 * { box-sizing: border-box; }

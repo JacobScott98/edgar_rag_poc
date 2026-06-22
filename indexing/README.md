@@ -1,6 +1,6 @@
 # `indexing/` — EDGAR ingest + index pipeline
 
-Phase 1 of the RAG build (see `../final_design.md`). Turns the raw SEC filings in
+Phase 1 of the RAG build (see the root `../README.md`). Turns the raw SEC filings in
 `../edgar_corpus/` into a hybrid search index:
 
 ```

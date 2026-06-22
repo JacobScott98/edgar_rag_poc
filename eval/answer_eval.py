@@ -150,8 +150,8 @@ class Judge:
         self.client = AsyncOpenAI(
             base_url=jc.base_url,
             api_key=os.environ[jc.api_key_env],
-            default_headers={"HTTP-Referer": "https://eliza-edgar-rag.local",
-                             "X-Title": "Eliza EDGAR RAG (answer eval)"},
+            default_headers={"HTTP-Referer": "https://edgar-rag.local",
+                             "X-Title": "EDGAR RAG (answer eval)"},
         )
         self.model = model
         self.max_tokens = jc.max_tokens

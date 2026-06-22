@@ -98,9 +98,9 @@ export default function Page() {
           </svg>
         </button>
         <div className="brand">
-          <span className="logo">eliza</span>
+          <span className="logo">edgar</span>
           <span className="div">/</span>
-          <span className="sub">EDGAR Research Assistant</span>
+          <span className="sub">Research Assistant</span>
         </div>
         <nav className="topnav">
           <a href="/" className="active">Chat</a>

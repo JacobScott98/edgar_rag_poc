@@ -21,7 +21,7 @@ import {
   type LeaderboardRow,
 } from "../../lib/types";
 
-// Series colors drawn from the eliza palette (tokens.css). Charts are one of the
+// Series colors drawn from the brand palette (tokens.css). Charts are one of the
 // few sanctioned uses of the warm secondaries.
 const COLORS = [
   "#B1134C", // rasp-600 (accent)
@@ -142,7 +142,7 @@ export default function EvalPage() {
     <div className="app">
       <div className="topbar">
         <div className="brand">
-          <span className="logo">eliza</span>
+          <span className="logo">edgar</span>
           <span className="div">/</span>
           <span className="sub">Eval Monitoring</span>
         </div>

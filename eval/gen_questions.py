@@ -336,8 +336,8 @@ class Generator:
         self.client = AsyncOpenAI(
             base_url=ctx.base_url,
             api_key=os.environ[ctx.api_key_env],
-            default_headers={"HTTP-Referer": "https://eliza-edgar-rag.local",
-                             "X-Title": "Eliza EDGAR RAG (eval gen)"},
+            default_headers={"HTTP-Referer": "https://edgar-rag.local",
+                             "X-Title": "EDGAR RAG (eval gen)"},
         )
         self.model = model
         self.sem = asyncio.Semaphore(concurrency)

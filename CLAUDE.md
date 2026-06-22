@@ -1,11 +1,12 @@
 # CLAUDE.md — EDGAR RAG project
 
-Guidance for Claude Code working in this repo. Read `design.md` (the brief) and
-`final_design.md` (the authoritative architecture) for full detail.
+Guidance for Claude Code working in this repo. See `README.md` for setup/run
+instructions and the per-phase `README.md` files (`indexing/`, `app/`, `eval/`)
+for operator detail.
 
 ## What this is
-A RAG system over the SEC EDGAR 10-K / 10-Q corpus in `edgar_corpus/`. It is the
-submission for an **Eliza (consulting firm) interview, AI FDE role**. The end goal
+A RAG system over the SEC EDGAR 10-K / 10-Q corpus in `edgar_corpus/`. It is a
+**proof-of-concept RAG solution**. The end goal
 is a chat app that answers questions about the filings with citations.
 
 **Hard constraints (from the brief):**
@@ -42,8 +43,6 @@ rerank APIs; only BM25 + the vector index run locally.
 ## Repo layout
 ```
 edgar_corpus/            # 246 provided filings + manifest.json (read-only data)
-design.md                # original brief
-final_design.md          # authoritative architecture (9 sections)
 docker-compose.yml       # Qdrant (nofile:65536 — required, see Gotchas)
 pyproject.toml           # uv-managed
 .env                     # secrets (gitignored)
@@ -164,7 +163,7 @@ green**, dense+sparse).
   static mount serves the Next.js export at `/`. Run: `uvicorn app.backend.server:app`.
 
 **Phase 2 (frontend) COMPLETE and verified.** `app/frontend/` — Next.js static
-export (`output: 'export'` → `app/frontend/out`, served by FastAPI at `/`), eliza
+export (`output: 'export'` → `app/frontend/out`, served by FastAPI at `/`), with a
 design language ported from `frontend/_design`. Streamed Markdown answers (GFM
 tables via react-markdown + remark-gfm), **inline numbered citations** ([n] →
 clickable chip + source popover with verbatim chunk; a `rehype-cite` plugin maps

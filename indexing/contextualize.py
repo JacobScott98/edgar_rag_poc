@@ -57,8 +57,8 @@ class Contextualizer:
                 base_url=self.ccfg.base_url,
                 api_key=self.ccfg.api_key,
                 default_headers={
-                    "HTTP-Referer": "https://eliza-edgar-rag.local",
-                    "X-Title": "Eliza EDGAR RAG",
+                    "HTTP-Referer": "https://edgar-rag.local",
+                    "X-Title": "EDGAR RAG",
                 },
             )
         return self._client

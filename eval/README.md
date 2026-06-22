@@ -1,7 +1,7 @@
 # Eval harness — retrieval + app-level
 
 Two evals over one synthetic gold set generated *backwards* from indexed chunks:
-- **Retrieval** (`final_design.md` §5.1) — scores the retriever with **recall@k /
+- **Retrieval** — scores the retriever with **recall@k /
   nDCG@k / MRR** (k=5,10), one CSV iteration per config so retrieval knobs sweep.
 - **App-level** — drives the full question→answer pipeline and grades the answer +
   citations with an LLM-as-judge (see "App-level eval" below). Each question carries
