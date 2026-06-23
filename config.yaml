@@ -66,18 +66,9 @@ contextualization:
   enabled: true
   scope: section                # section | document | none
   cache: true
-  prompt: |
-    You are situating a chunk of a SEC {form_type} filing so it can be
-    retrieved on its own.
-    Filing: {company} ({ticker}), {form_type}, period {report_period}.
-    Section: {section}.
-    Write 1-2 short sentences that situate the chunk within this filing and
-    section (what it covers, which company/period/metric), so the chunk is
-    self-contained for search. Do not repeat the chunk text. No preamble.
-    Chunk:
-    <chunk>
-    {chunk_text}
-    </chunk>
+  prompt_version: v1            # selects prompts/contextualizer/<version>.txt
+                                # (prompt text + history live in the prompt registry;
+                                #  see prompts/CHANGELOG.md). Bump to roll the live prompt.
   prepend_template: "{blurb}\n\n{chunk_text}"   # used for DENSE embedding only
 
 storage:

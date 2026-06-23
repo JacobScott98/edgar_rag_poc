@@ -18,6 +18,8 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, Field, model_validator
 
+import prompts
+
 
 def _slug(s: str) -> str:
     """Lowercase, collapse any non-alphanumeric run to a single '-' (Qdrant-safe)."""
@@ -155,8 +157,16 @@ class ContextCfg(BaseModel):
     enabled: bool = True
     scope: Literal["section", "document", "none"] = "section"
     cache: bool = True
-    prompt: str
+    # The prompt text lives in the registry (prompts/contextualizer/<version>.txt),
+    # not inline here. `prompt_version` selects which version is live; None falls
+    # back to prompts.CURRENT["contextualizer"]. History/rationale: prompts/CHANGELOG.md.
+    prompt_version: str | None = None
     prepend_template: str = "{blurb}\n\n{chunk_text}"
+
+    @property
+    def prompt(self) -> str:
+        """Resolved prompt text for the selected version (call sites use this)."""
+        return prompts.load("contextualizer", self.prompt_version)
 
 
 # ---------------------------------------------------------------------------

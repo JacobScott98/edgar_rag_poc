@@ -140,10 +140,29 @@ curl -N -X POST localhost:8000/api/ask -H 'Content-Type: application/json' \
 
 ---
 
-## 3. The final prompt template — where it lives
+## 3. Prompts — where they live and how they're versioned
 
-> **The answer prompt the single LLM call uses is in
-> [`app/backend/prompt.py`](app/backend/prompt.py).**
+The two prompts that shape production behaviour — the **answer** prompt (the single
+user-facing LLM call) and the **contextualizer** prompt (section-scoped blurbs at
+index time) — are tracked in a small **prompt registry** at
+[`prompts/`](prompts/), one versioned file per prompt (`prompts/<name>/vN.txt`):
+
+- The file on disk **is** what runs — code loads it via `prompts.load(...)`, so there
+  is no inline copy to drift. The live answer prompt is pinned in
+  [`prompts/__init__.py`](prompts/__init__.py) (`CURRENT`); the contextualizer's live
+  version is selected in `config.yaml` (`contextualization.prompt_version`).
+- [`prompts/CHANGELOG.md`](prompts/CHANGELOG.md) is the human-readable version log
+  (what changed, why, and each version's content hash). For the answer prompt that hash
+  equals the `prompt_hash` on the eval leaderboard, so a past run resolves back to its
+  exact prompt.
+
+> **The answer prompt the single LLM call uses is
+> [`prompts/answer/v1.txt`](prompts/answer/v1.txt)**, loaded and assembled by
+> [`app/backend/prompt.py`](app/backend/prompt.py).
+
+Eval-only prompts (LLM-judge, question/gold-answer generators) are test scaffolding,
+not part of the served system, so they stay inline in `eval/` and are **not** versioned
+in the registry. See [`prompts/README.md`](prompts/README.md) for the full rationale.
 
 
 ## Code structure
@@ -152,6 +171,11 @@ curl -N -X POST localhost:8000/api/ask -H 'Content-Type: application/json' \
 config.yaml              SINGLE SOURCE OF TRUTH for every knob (chunking hashed → collection name)
 docker-compose.yml       Qdrant (nofile: 65536 required)
 .env / .env.template     secrets (OPENROUTER_API_KEY, VOYAGE_API_KEY) — gitignored
+
+prompts/                 Prompt registry — versioned answer + contextualizer prompts
+  answer/vN.txt          the answer LLM prompt (loaded by app/backend/prompt.py)
+  contextualizer/vN.txt  the contextualizer prompt (selected via config.yaml)
+  CHANGELOG.md           version log: what changed, why, content hash per version
 
 edgar_corpus/            246 provided filings + manifest.json (read-only data)
 
@@ -170,7 +194,7 @@ indexing/                Phase 1 — ingest + build the index
 app/                     Phase 2 — backend + frontend
   backend/rag.py         Retriever: pre-filter → hybrid → RRF → rerank → expand → cite
   backend/llm.py         AnswerLLM — Sonnet 4.6 via OpenRouter (stream + complete)
-  backend/prompt.py      ★ THE FINAL ANSWER PROMPT TEMPLATE  ★
+  backend/prompt.py      ★ loads + assembles THE ANSWER PROMPT (prompts/answer/) ★
   backend/chat.py        ChatService: question → RAG → prompt → one LLM call
   backend/server.py      FastAPI: /api/ask (SSE), /api/conversations, /api/health, /api/eval/*
   db/conversations.py    conversation/message store (separate chat.sqlite)
