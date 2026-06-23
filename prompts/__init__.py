@@ -27,7 +27,7 @@ _ROOT = Path(__file__).parent
 # config.yaml (which passes the version into load()); this is its fallback. The
 # answer prompt is pinned here directly.
 CURRENT: dict[str, str] = {
-    "answer": "v2",
+    "answer": "v3",
     "contextualizer": "v1",
 }
 

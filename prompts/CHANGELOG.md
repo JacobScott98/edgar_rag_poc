@@ -10,14 +10,20 @@ Only the two production prompts are tracked here (see `README.md` for why).
 
 | prompt | live version | selected in |
 |---|---|---|
-| answer | v2 | `prompts.CURRENT` |
+| answer | v3 | `prompts.CURRENT` |
 | contextualizer | v1 | `config.yaml` → `contextualization.prompt_version` |
 
 ---
 
 ## 2026-06-23
 
-### `answer` v2 — `7dd8e8e6` (live)
+### `answer` v3 — `c2f85141` (live)
+Cap table width. Markdown tables now must have at most 3 columns (2 preferred);
+wider tables break the UI. Instructs splitting into multiple small tables or picking
+the most important columns when more dimensions are needed; added the same cap to the
+user template. Otherwise identical to v2.
+
+### `answer` v2 — `7dd8e8e6`
 Tighten answer length. Replaced the single "be concise and precise" line with an
 explicit brevity rule (lead with the answer, no preamble/restating/summary, fewest
 sentences, cut hedging) and nudged tables to be "compact"; added a brevity reminder to
