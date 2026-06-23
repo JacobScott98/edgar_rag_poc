@@ -47,7 +47,7 @@ models:
     max_batch_tokens: 120000    # Voyage per-request token ceiling guard
   answer:                       # the single user-facing generation call (app layer)
     provider: openrouter
-    model: deepseek/deepseek-v4-pro   # was anthropic/claude-sonnet-4.6 (Opus 4.8: anthropic/claude-opus-4.8)
+    model: anthropic/claude-sonnet-4.6   # was deepseek/deepseek-v4-pro (Opus 4.8: anthropic/claude-opus-4.8)
     base_url: https://openrouter.ai/api/v1
     api_key_env: OPENROUTER_API_KEY
     max_tokens: 1500
